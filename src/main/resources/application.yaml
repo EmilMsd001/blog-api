@@ -1,0 +1,19 @@
+server:
+  port: 9080
+
+spring:
+  application:
+    name: blog
+  config:
+    import: optional:classpath:application-local.yaml
+  datasource:
+    url: jdbc:mysql://localhost:3306/blog_db?createDatabaseIfNotExist=true
+    username: root
+    password: your_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  jackson:
+    property-naming-strategy: SNAKE_CASE
